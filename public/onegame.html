@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>記録を追加する</title>
+</head>
+
+<body>
+    <form action="/score2" method="POST">
+
+        <label for="day2">年月日</label>
+        <input type="date" name="day2" id="day2" required>
+        <br>
+        <label for="game2">ゲーム目</label>
+        <input type="number" name="game2" id="game2" required>
+        <br>
+        <label for="one">1フレーム目</label>
+        <input type="text" name="one" id="one" required>
+        <br>
+        <label for="two">2フレーム目</label>
+        <input type="text" name="two" id="two" required>
+        <br>
+        <label for="three">3フレーム目</label>
+        <input type="text" name="three" id="three" required>
+        <br>
+        <label for="four">4フレーム目</label>
+        <input type="text" name="four" id="four" required>
+        <br>
+        <label for="five">5フレーム目</label>
+        <input type="text" name="five" id="five" required>
+        <br>
+        <label for="six">6フレーム目</label>
+        <input type="text" name="six" id="six" required>
+        <br>
+        <label for="seven">7フレーム目</label>
+        <input type="text" name="seven" id="seven" required>
+        <br>
+        <label for="eight">8フレーム目</label>
+        <input type="text" name="eight" id="eight" required>
+        <br>
+        <label for="nine">9フレーム目</label>
+        <input type="text" name="nine" id="nine" required>
+        <br>
+
+        <label for="ten">10フレーム目</label>
+        <input type="text" name="ten" id="ten" required>
+        <br>
+        <label for="allscore">合計スコア</label>
+        <input type="number" name="allscore" id="allscore" required>
+        <br>
+        <input type="submit" value="登録">
+        
+    </form>
+    入力例:オープンフレーム「9-」or「G9」<br>
+    入力例:スペア「9/」「G/」<br>
+    入力例:ストライク「S」<br>
+    <a href="/public/index.html">ホームに戻る</a><br>
+    <a href="/score2">一覧表に進む</a><br>
+</body>
+</html>

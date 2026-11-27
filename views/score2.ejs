@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>スコア記録履歴</title>
+</head>
+<body>
+  <h2>スコア記録履歴</h2>
+<table>
+    <tr><th>記録年月日</th></tr>
+      <% let number2 = 0 %>
+      <% for( let row of data ) { %>
+        <tr> <td><a href="/score2/<%= number2 %>"><%= row.id2 %></a></td>
+            <td><%= row.day2 %></td>
+        </tr> <% number2 += 1 %>
+      <% } %>
+  </table>
+    <a href="/score2/create2">追加</a>
+    <a href="/public/index.html">ホームに戻る
+
+
+</body>
+</html>

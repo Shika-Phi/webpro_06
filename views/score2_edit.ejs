@@ -1,0 +1,34 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>編集ページ</title>
+  </title>
+</head>
+<body>
+  <h2><%= data.day2 %>の編集</h2>
+  <form action="/score2/update2/<%= data.id2 -1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>データ番号</td><td><input type="number" name="id2" value="<%= data.id2 %>"></td></tr>
+      <tr><td>年月日</td><td><input type="date" name="day2" value="<%= data.day2 %>"></td></tr>
+      <tr><td>ゲーム数</td><td><input type="number" name="game2" value="<%= data.game2 %>"></td></tr>
+            <tr><td>1フレーム目</td><td><input type="text" name="one" value="<%= data.one %>"></td></tr>
+            <tr><td>2フレーム目</td><td><input type="text" name="two" value="<%= data.two %>"></td></tr>
+            <tr><td>3フレーム目</td><td><input type="text" name="three" value="<%= data.three %>"></td></tr>
+            <tr><td>4フレーム目</td><td><input type="text" name="four" value="<%= data.four %>"></td></tr>
+            <tr><td>5フレーム目</td><td><input type="text" name="five" value="<%= data.five %>"></td></tr>
+            <tr><td>6フレーム目</td><td><input type="text" name="six" value="<%= data.six %>"></td></tr>
+            <tr><td>7フレーム目</td><td><input type="text" name="seven" value="<%= data.seven %>"></td></tr>
+            <tr><td>8フレーム目</td><td><input type="text" name="eight" value="<%= data.eight %>"></td></tr>       
+            <tr><td>9フレーム目</td><td><input type="text" name="nine" value="<%= data.nine %>"></td></tr>
+            <tr><td>10フレーム目</td><td><input type="text" name="ten" value="<%= data.ten %>"></td></tr>     
+            <tr><td>合計スコア</td><td><input type="number" name="allscore" value="<%= data.allscore %>"></td></tr>
+            
+
+    </table>
+    <input type="submit" values="登録">
+  </form>
+  <a href="score2">追加履歴に戻る</a>
+</body>
+</html>
