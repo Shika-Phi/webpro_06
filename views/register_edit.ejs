@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>データ編集ページ</title>
+</head>
+<body>
+  <h2><%= data.day %>（レジ<%= data.regNum %>）の編集</h2>
+  <form action="/register/update/<%= numr %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>データ番号</td><td><input type="number" name="id" value="<%= data.id %>" readonly></td></tr>
+      <tr><td>年月日</td><td><input type="date" name="day" value="<%= data.day %>" required></td></tr>
+      <tr>
+        <td>レジ番号</td>
+        <td>
+          <select name="regNum" required>
+            <% for(let i = 1; i <= 6; i++) { %>
+              <option value="<%= i %>" <%= data.regNum == i ? 'selected' : '' %>>レジ <%= i %></option>
+            <% } %>
+          </select>
+        </td>
+      </tr>
+      <tr><td>10,000円札（枚）</td><td><input type="number" name="bill10000" min="0" value="<%= data.bill10000 %>" required></td></tr>
+      <tr><td>5,000円札（枚）</td><td><input type="number" name="bill5000" min="0" value="<%= data.bill5000 %>" required></td></tr>
+      <tr><td>1,000円札（枚）</td><td><input type="number" name="bill1000" min="0" value="<%= data.bill1000 %>" required></td></tr>
+      <tr><td>500円玉（枚）</td><td><input type="number" name="coin500" min="0" value="<%= data.coin500 %>" required></td></tr>
+      <tr><td>100円玉（枚）</td><td><input type="number" name="coin100" min="0" value="<%= data.coin100 %>" required></td></tr>
+      <tr><td>50円玉（枚）</td><td><input type="number" name="coin50" min="0" value="<%= data.coin50 %>" required></td></tr>
+      <tr><td>10円玉（枚）</td><td><input type="number" name="coin10" min="0" value="<%= data.coin10 %>" required></td></tr>
+      <tr><td>5円玉（枚）</td><td><input type="number" name="coin5" min="0" value="<%= data.coin5 %>" required></td></tr>
+      <tr><td>1円玉（枚）</td><td><input type="number" name="coin1" min="0" value="<%= data.coin1 %>" required></td></tr>
+    </table>
+    <br>
+    <input type="submit" value="更新">
+  </form>
+  <br>
+  <a href="/register">追加履歴に戻る</a> |
+  <a href="/public/index.html">ホームに戻る</a>
+</body>
+</html>

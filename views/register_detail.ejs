@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>データ詳細 - <%= data.day %></title>
+</head>
+<body>
+  <h2><%= data.day %>（レジ<%= data.regNum %>）の格納金額詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>枚数 / データ</th><th>金額</th></tr>
+    <tr><td>データ番号</td><td colspan="2"><%= data.id %></td></tr>
+    <tr><td>年月日</td><td colspan="2"><%= data.day %></td></tr>
+    <tr><td>レジ番号</td><td colspan="2">レジ <%= data.regNum %></td></tr>
+    <tr><td>10,000円札</td><td><%= data.bill10000 %> 枚</td><td><%= (data.bill10000 * 10000).toLocaleString() %> 円</td></tr>
+    <tr><td>5,000円札</td><td><%= data.bill5000 %> 枚</td><td><%= (data.bill5000 * 5000).toLocaleString() %> 円</td></tr>
+    <tr><td>1,000円札</td><td><%= data.bill1000 %> 枚</td><td><%= (data.bill1000 * 1000).toLocaleString() %> 円</td></tr>
+    <tr><td>500円玉</td><td><%= data.coin500 %> 枚</td><td><%= (data.coin500 * 500).toLocaleString() %> 円</td></tr>
+    <tr><td>100円玉</td><td><%= data.coin100 %> 枚</td><td><%= (data.coin100 * 100).toLocaleString() %> 円</td></tr>
+    <tr><td>50円玉</td><td><%= data.coin50 %> 枚</td><td><%= (data.coin50 * 50).toLocaleString() %> 円</td></tr>
+    <tr><td>10円玉</td><td><%= data.coin10 %> 枚</td><td><%= (data.coin10 * 10).toLocaleString() %> 円</td></tr>
+    <tr><td>5円玉</td><td><%= data.coin5 %> 枚</td><td><%= (data.coin5 * 5).toLocaleString() %> 円</td></tr>
+    <tr><td>1円玉</td><td><%= data.coin1 %> 枚</td><td><%= (data.coin1 * 1).toLocaleString() %> 円</td></tr>
+    <tr><th>合計金額</th><th colspan="2"><%= data.total.toLocaleString() %> 円</th></tr>
+  </table>
+
+  <br>
+  <a href="/register/edit/<%= numr %>">詳細の編集</a> |
+  <a href="/register/delete/<%= numr %>">データ削除</a> |
+  <a href="/public/register.html">追加フォームに戻る</a> |
+  <a href="/register">追加履歴に戻る</a>
+</body>
+</html>

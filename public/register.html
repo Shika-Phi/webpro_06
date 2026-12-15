@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>レジ別日別金額の登録</title>
+</head>
+<body>
+  <h2>レジ別 閉店時金額の登録</h2>
+  <form action="/register" method="POST">
+    <div>
+      <label for="day">年月日：</label>
+      <input type="date" name="day" id="day" required>
+    </div>
+    <div>
+      <label for="regNum">レジ番号：</label>
+      <select name="regNum" id="regNum" required>
+        <option value="1">レジ 1</option>
+        <option value="2">レジ 2</option>
+        <option value="3">レジ 3</option>
+        <option value="4">レジ 4</option>
+        <option value="5">レジ 5</option>
+        <option value="6">レジ 6</option>
+      </select>
+    </div>
+
+    <h3>紙幣（枚数）</h3>
+    <label for="bill10000">10,000円札：</label>
+    <input type="number" name="bill10000" id="bill10000" min="0" value="0" required><br>
+    <label for="bill5000">5,000円札：</label>
+    <input type="number" name="bill5000" id="bill5000" min="0" value="0" required><br>
+    <label for="bill1000">1,000円札：</label>
+    <input type="number" name="bill1000" id="bill1000" min="0" value="0" required><br>
+
+    <h3>小銭（枚数）</h3>
+    <label for="coin500">500円玉：</label>
+    <input type="number" name="coin500" id="coin500" min="0" value="0" required><br>
+    <label for="coin100">100円玉：</label>
+    <input type="number" name="coin100" id="coin100" min="0" value="0" required><br>
+    <label for="coin50">50円玉：</label>
+    <input type="number" name="coin50" id="coin50" min="0" value="0" required><br>
+    <label for="coin10">10円玉：</label>
+    <input type="number" name="coin10" id="coin10" min="0" value="0" required><br>
+    <label for="coin5">5円玉：</label>
+    <input type="number" name="coin5" id="coin5" min="0" value="0" required><br>
+    <label for="coin1">1円玉：</label>
+    <input type="number" name="coin1" id="coin1" min="0" value="0" required><br><br>
+
+    <input type="submit" value="登録">
+  </form>
+  <br>
+  <a href="/public/index.html">ホームに戻る</a><br>
+  <a href="/register">一覧表に進む</a>
+</body>
+</html>
