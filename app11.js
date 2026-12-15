@@ -43,10 +43,10 @@ app.post("/score", (req, res) => {//記録データの型・名前を指定し�
 
   const id = score.length + 1;
   const day = req.body.day;   
-  const game = req.body.game; 
+  const buy = req.body.buy; 
   const alls = req.body.alls; 
   const ave = req.body.ave;   
-  const newdata = {id:id, day: day, game: game, alls: alls, ave: ave };
+  const newdata = {id:id, day: day, buy: buy, alls: alls, ave: ave };
 
   score.push(newdata); // 1回だけ追加
   console.log( score );
@@ -66,7 +66,7 @@ app.post("/score/update/:number", (req, res) => {///editから受け取ったデ
   const number = req.params.number;
   score[req.params.number].id = req.body.id;
   score[req.params.number].day = req.body.day;
-  score[req.params.number].game = req.body.game;
+  score[req.params.number].buy = req.body.buy;
   score[req.params.number].alls = req.body.alls;
   score[req.params.number].ave = req.body.ave;
   console.log( score );
