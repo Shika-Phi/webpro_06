@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>廃棄品データ編集</title>
+</head>
+<body>
+  <h2><%= data.day %>の廃棄品データ編集</h2>
+  <form action="/trash/update/<%= numr %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>データ番号</td><td><input type="number" name="id" value="<%= data.id %>" readonly></td></tr>
+      <tr><td>年月日</td><td><input type="date" name="day" value="<%= data.day %>" required></td></tr>
+      <tr><td>商品名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>商品価格（税抜・円）</td><td><input type="number" name="price" min="0" value="<%= data.price %>" required></td></tr>
+      <tr><td>個数</td><td><input type="number" name="count" min="1" value="<%= data.count %>" required></td></tr>
+      <tr><td>廃棄理由</td><td><input type="text" name="reason" value="<%= data.reason %>" required></td></tr>
+    </table>
+    <br>
+    <input type="submit" value="更新">
+  </form>
+  <br>
+  <a href="/trash">追加履歴に戻る</a> |
+  <a href="/public/index.html">ホームに戻る</a>
+</body>
+</html>

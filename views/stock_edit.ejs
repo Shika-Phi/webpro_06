@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>在庫データ編集</title>
+</head>
+<body>
+  <h2><%= data.day %>の在庫データ編集</h2>
+  <form action="/stock/update/<%= numr %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>データ番号</td><td><input type="number" name="id" value="<%= data.id %>" readonly></td></tr>
+      <tr><td>年月日</td><td><input type="date" name="day" value="<%= data.day %>" required></td></tr>
+      <tr><td>商品名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>個数</td><td><input type="number" name="count" min="0" value="<%= data.count %>" required></td></tr>
+      <tr><td>商品JANコード</td><td><input type="text" name="jan" value="<%= data.jan %>" required></td></tr>
+    </table>
+    <br>
+    <input type="submit" value="更新">
+  </form>
+  <br>
+  <a href="/stock">追加履歴に戻る</a> |
+  <a href="/public/index.html">ホームに戻る</a>
+</body>
+</html>

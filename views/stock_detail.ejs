@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>在庫詳細 - <%= data.day %></title>
+</head>
+<body>
+  <h2><%= data.day %>の在庫詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>データ番号</td><td><%= data.id %></td></tr>
+    <tr><td>年月日</td><td><%= data.day %></td></tr>
+    <tr><td>商品名</td><td><%= data.name %></td></tr>
+    <tr><td>個数</td><td><%= data.count %> 個</td></tr>
+    <tr><td>商品JANコード</td><td><%= data.jan %></td></tr>
+  </table>
+
+  <br>
+  <a href="/stock/edit/<%= numr %>">詳細の編集</a> |
+  <a href="/stock/delete/<%= numr %>">データ削除</a> |
+  <a href="/public/stock.html">追加フォームに戻る</a> |
+  <a href="/stock">追加履歴に戻る</a>
+</body>
+</html>

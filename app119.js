@@ -113,4 +113,150 @@ app.post("/register/update/:number", (req, res) => {
   res.redirect('/register');
 });
 
+// 機能2: 廃棄品管理
+let trash = [
+  // サンプルデータ
+  { id: 1, day: "2026-01-01", name: "おにぎり（鮭）", price: 150, count: 3, reason: "消費期限切れ", subtotal: 450 },
+  { id: 2, day: "2026-01-02", name: "サンドイッチ", price: 280, count: 2, reason: "包装破損", subtotal: 560 }
+];
+
+// 一覧表示（廃棄金額の合計も計算して渡す）
+app.get("/trash", (req, res) => {
+  let totalLoss = 0;
+  for (let row of trash) {
+    totalLoss += row.subtotal;
+  }
+  res.render('trash', { data: trash, totalLoss: totalLoss });
+});
+
+// 記録追加フォームへ遷移
+app.get("/trash/create", (req, res) => {
+  res.redirect('/public/trash.html');
+});
+
+// 詳細表示
+app.get("/trash/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = trash[number];
+  res.render('trash_detail', { numr: number, data: detail });
+});
+
+// データ削除
+app.get("/trash/delete/:number", (req, res) => {
+  trash.splice(req.params.number, 1);
+  res.redirect('/trash');
+});
+
+// 新規登録処理
+app.post("/trash", (req, res) => {
+  const id = trash.length > 0 ? trash[trash.length - 1].id + 1 : 1;
+  const price = Number(req.body.price);
+  const count = Number(req.body.count);
+  const newdata = {
+    id: id,
+    day: req.body.day,
+    name: req.body.name,
+    price: price,
+    count: count,
+    reason: req.body.reason,
+    subtotal: price * count
+  };
+
+  trash.push(newdata);
+  console.log(trash);
+  res.redirect('/trash');
+});
+
+// 編集ページへ遷移
+app.get("/trash/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = trash[number];
+  res.render('trash_edit', { numr: number, data: detail });
+});
+
+// データ更新処理
+app.post("/trash/update/:number", (req, res) => {
+  const number = req.params.number;
+  const price = Number(req.body.price);
+  const count = Number(req.body.count);
+
+  trash[number].id = Number(req.body.id);
+  trash[number].day = req.body.day;
+  trash[number].name = req.body.name;
+  trash[number].price = price;
+  trash[number].count = count;
+  trash[number].reason = req.body.reason;
+  trash[number].subtotal = price * count;
+
+  console.log(trash);
+  res.redirect('/trash');
+});
+
+// 機能3: 在庫管理ツール
+let stock = [
+  // サンプルデータ
+  { id: 1, day: "2026-01-01", name: "天然水 500ml", count: 48, jan: "4901234567890" },
+  { id: 2, day: "2026-01-02", name: "カップ麺（しょうゆ）", count: 24, jan: "4909876543210" }
+];
+
+// 一覧表示
+app.get("/stock", (req, res) => {
+  res.render('stock', { data: stock });
+});
+
+// 記録追加フォームへ遷移
+app.get("/stock/create", (req, res) => {
+  res.redirect('/public/stock.html');
+});
+
+// 詳細表示
+app.get("/stock/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = stock[number];
+  res.render('stock_detail', { numr: number, data: detail });
+});
+
+// データ削除
+app.get("/stock/delete/:number", (req, res) => {
+  stock.splice(req.params.number, 1);
+  res.redirect('/stock');
+});
+
+// 新規登録処理
+app.post("/stock", (req, res) => {
+  const id = stock.length > 0 ? stock[stock.length - 1].id + 1 : 1;
+  const newdata = {
+    id: id,
+    day: req.body.day,
+    name: req.body.name,
+    count: Number(req.body.count),
+    jan: req.body.jan
+  };
+
+  stock.push(newdata);
+  console.log(stock);
+  res.redirect('/stock');
+});
+
+// 編集ページへ遷移
+app.get("/stock/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = stock[number];
+  res.render('stock_edit', { numr: number, data: detail });
+});
+
+// データ更新処理
+app.post("/stock/update/:number", (req, res) => {
+  const number = req.params.number;
+  stock[number].id = Number(req.body.id);
+  stock[number].day = req.body.day;
+  stock[number].name = req.body.name;
+  stock[number].count = Number(req.body.count);
+  stock[number].jan = req.body.jan;
+
+  console.log(stock);
+  res.redirect('/stock');
+});
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

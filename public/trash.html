@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>廃棄品の登録</title>
+</head>
+<body>
+  <h2>廃棄品データの登録</h2>
+  <form action="/trash" method="POST">
+    <div>
+      <label for="day">年月日：</label>
+      <input type="date" name="day" id="day" required>
+    </div>
+    <div>
+      <label for="name">商品名：</label>
+      <input type="text" name="name" id="name" required>
+    </div>
+    <div>
+      <label for="price">商品価格（税抜・円）：</label>
+      <input type="number" name="price" id="price" min="0" required>
+    </div>
+    <div>
+      <label for="count">個数：</label>
+      <input type="number" name="count" id="count" min="1" value="1" required>
+    </div>
+    <div>
+      <label for="reason">廃棄理由：</label>
+      <input type="text" name="reason" id="reason" required>
+    </div>
+    <br>
+    <input type="submit" value="登録">
+  </form>
+  <br>
+  <a href="/public/index.html">ホームに戻る</a><br>
+  <a href="/trash">一覧表に進む</a>
+</body>
+</html>

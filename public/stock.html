@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>在庫の登録</title>
+</head>
+<body>
+  <h2>在庫データの登録</h2>
+  <form action="/stock" method="POST">
+    <div>
+      <label for="day">年月日：</label>
+      <input type="date" name="day" id="day" required>
+    </div>
+    <div>
+      <label for="name">商品名：</label>
+      <input type="text" name="name" id="name" required>
+    </div>
+    <div>
+      <label for="count">個数：</label>
+      <input type="number" name="count" id="count" min="0" value="0" required>
+    </div>
+    <div>
+      <label for="jan">商品JANコード：</label>
+      <input type="text" name="jan" id="jan" required>
+    </div>
+    <br>
+    <input type="submit" value="登録">
+  </form>
+  <br>
+  <a href="/public/index.html">ホームに戻る</a><br>
+  <a href="/stock">一覧表に進む</a>
+</body>
+</html>
