@@ -23,7 +23,6 @@ let registers = [
   }
 ];
 
-// 合計金額を計算する補助関数
 function calcTotal(b) {
   return (
     Number(b.bill10000) * 10000 +
